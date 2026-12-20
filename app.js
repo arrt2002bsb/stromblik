@@ -37,8 +37,8 @@ const rates={
  2026:[[11.53,34.60,103.80,17.30,44.98],[10.62,31.85,95.56,15.93,41.41]],
  2027:[[12.33,37,110.99,18.50,48.09],[11.59,34.78,104.34,17.39,45.21]]
 }
-let fees=false,network=0
-try{fees=localStorage.getItem('fees')==='true';network=Number(localStorage.getItem('network')==='1')}catch{}
+let fees=true,network=0
+try{fees=localStorage.getItem('fees')!=='false';network=Number(localStorage.getItem('network')==='1')}catch{}
 function priced(x,d){
  if(!fees)return x
  const h=Number(x.t),month=Number(d.slice(5,7)),summer=month>=4&&month<=9

@@ -23,7 +23,7 @@ article,dialog{background:white;border:1px solid #e1e8e4;border-radius:22px;padd
 .day-picker button:disabled{opacity:.42;cursor:default}
 #pick{height:44px;min-width:0;padding:0 12px}
 @media(max-width:480px){.day-picker{width:100%}#pick{flex:1}}
-#finder{margin:-6px 0 18px;border:1px solid #cce4d8;border-radius:16px;background:#eff9f3;color:#10543e}
+#finder{margin:22px 0 0;border:1px solid #cce4d8;border-radius:16px;background:#eff9f3;color:#10543e}
 #finder h2{padding:16px 20px 8px;font-size:1rem;font-weight:600;letter-spacing:normal}
 #best{padding:0 20px 17px}
 #best strong{font-size:21px}
@@ -58,11 +58,12 @@ article,dialog{background:white;border:1px solid #e1e8e4;border-radius:22px;padd
 </div>
 <nav id="range"><button>Dag</button><button>7 dage</button></nav></div>
 <div class="row pricing"><button id="fees" role="switch" aria-checked="true"><span></span>Med moms, elafgift og tariffer</button><div class="flex" id="company">Netselskab<nav id="network"><button>Cerius</button><button>Radius</button></nav></div></div>
-<p id="warning" hidden></p><section id="hero"><div id="label"></div><div id="value"></div><div id="period" class="flex"></div></section>
+<p id="warning" hidden></p>
 <section id="finder" aria-labelledby="finder-title">
 <h2 id="finder-title">Billigste elpris de næste 12 timer</h2>
 <div id="best" role="status">Henter priser …</div>
 </section>
+<section id="hero"><div id="label"></div><div id="value"></div><div id="period" class="flex"></div></section>
 <article><div id="notice" role="status"></div><div id="results" hidden><div class="row"><div><h2 id="heading"></h2><p id="unit">Spotpris i kr./kWh</p></div><nav id="mode"><button aria-label="Graf"><svg viewBox="0 0 24 24"><path d="M5 20V9m7 11V4m7 16v-7" stroke-width="3"/></svg><span>Graf</span></button><button aria-label="Liste"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></svg><span>Liste</span></button></nav></div><div id="view"></div><div id="stats"></div></div></article>
 <section id="visits" aria-labelledby="counterTitle">
 <div class="row"><div><h2 id="counterTitle">Besøgsstatistik</h2><p id="todayVisits"></p></div>

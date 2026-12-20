@@ -38,7 +38,7 @@ const rates={
  2027:[[12.33,37,110.99,18.50,48.09],[11.59,34.78,104.34,17.39,45.21]]
 }
 let fees=true,network=0
-try{fees=localStorage.getItem('fees')!=='false';network=Number(localStorage.getItem('network')==='1')}catch{}
+try{network=Number(localStorage.getItem('network')==='1')}catch{}
 function priced(x,d){
  if(!fees)return x
  const h=Number(x.t),month=Number(d.slice(5,7)),summer=month>=4&&month<=9
@@ -48,7 +48,7 @@ function priced(x,d){
  return {...x,v:(x.v+(0.8+(year===2027?10.5:11.5)+tariff)/100)*1.25}
 }
 function switchPrices(){
- try{localStorage.setItem('fees',fees);localStorage.setItem('network',network)}catch{}
+ try{localStorage.setItem('network',network)}catch{}
  load()
 }
 $('fees').onclick=()=>{fees=!fees;switchPrices()}

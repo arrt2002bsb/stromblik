@@ -1,15 +1,17 @@
 (()=>{
- const first='2026-12-20',prefix='stromblik-40afcc1-',choice='stromblik.stats',seen='stromblik.counted'
- const base='https://countapi.mileshilliard.com/api/v1/'
+ const first='2026-12-20',choice='stromblik.stats.v2',seen='stromblik.counted'
+ const base='https://stromblik-counter.PENDING.workers.dev/daily'
+ const archive={}
  const read=k=>{try{return localStorage.getItem(k)}catch{return null}}
  function save(k,v){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);return true}catch{return false}}
  let end=day(),generation=0,expanded=false,counted=false,loading=Promise.resolve()
- const request=async(action,type,date)=>{
-  const response=await fetch(base+action+'/'+prefix+type+'-'+date,{credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(9000)})
-  const data=await response.json()
-  if(action==='get'&&response.status===404&&data.error==='Key not found')return 0
-  if(!response.ok||!/^\d+$/.test(String(data.value))||!Number.isSafeInteger(+data.value))throw Error()
-  return Number(data.value)
+ async function request(event,until){
+  const response=await fetch(base+(event?'':'?end='+until),{
+   method:event?'POST':'GET',headers:event?{'X-Stromblik':event}:{},
+   credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(9000)
+  })
+  if(!response.ok)throw Error()
+  return response.json()
  }
  const show=n=>n==null?'–':n.toLocaleString('da-DK')
  async function render(){
@@ -24,7 +26,17 @@
   await loading
   if(id!==generation)return
   let failed=false
-  const get=async(t,d)=>{try{return await request('get',t,d)}catch{failed=true;return null}}
+  let totals
+  try{
+   const values=await request(null,end)
+   if(!Array.isArray(values)||values.length>8)throw Error()
+   totals=new Map()
+   for(const row of values){
+    if(![row.visitors,row.views].every(n=>Number.isSafeInteger(n)&&n>=0))throw Error()
+    totals.set(row.date,[row.visitors,row.views])
+   }
+  }catch{failed=true}
+  if(id!==generation)return
   const dates=[now]
   if(expanded)for(let i=0;i<7;i++){
    const d=add(end,-i)
@@ -33,8 +45,8 @@
   const numbers=new Map()
   for(const d of dates){
    if(id!==generation)return
-   const values=await Promise.all([get('visitors',d),get('views',d)])
-   if(id!==generation)return
+   const previous=archive[d]||[0,0]
+   const values=failed?[null,null]:(totals.get(d)||[0,0]).map((v,i)=>v+previous[i])
    numbers.set(d,values)
    if(d===now)$('todayVisits').textContent=show(values[0])+' besøgende · '+show(values[1])+' sidevisninger i dag'
   }
@@ -54,11 +66,9 @@
   const date=day()
   async function record(){
    if(read(choice)!=='yes')return
-   await request('hit','views',date)
-   if(read(choice)==='yes'&&read(seen)!==date){
-    await request('hit','visitors',date)
-    if(read(choice)==='yes')save(seen,date)
-   }
+   const event=read(seen)===date?'repeat':'first'
+   const result=await request(event)
+   if(read(choice)==='yes'&&result.date===date)save(seen,date)
   }
   try{
    if(navigator.locks)await navigator.locks.request(seen,record)
@@ -69,11 +79,11 @@
   const allowed=read(choice)==='yes'
   $('permission').hidden=!!read(choice)
   $('settings').textContent=allowed?'Træk samtykke tilbage':'Vælg statistik'
-  if(allowed){loading=count();render()}
+  if(allowed){$('countError').textContent='';loading=count();render()}
  }
  function decide(value){
   if(!save(choice,value))$('countError').textContent='Browseren kan ikke gemme valget. Dit besøg tælles ikke.'
-  if(value==='no')save(seen,null)
+  if(value==='no'){save(seen,null);counted=false}
   init()
   $('permission').hidden=true
  }

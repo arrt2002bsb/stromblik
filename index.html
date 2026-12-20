@@ -1,5 +1,5 @@
 <!doctype html><html lang="da"><meta charset="utf-8"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; connect-src https://www.elprisenligenu.dk https://countapi.mileshilliard.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; connect-src https://www.elprisenligenu.dk https://stromblik-counter.PENDING.workers.dev; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Strømblik · Elpriser på Sjælland</title>
 <link rel="apple-touch-icon" sizes="180x180" href="/stromblik/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/stromblik/favicon-192.png">
@@ -52,7 +52,7 @@ article,dialog{background:white;border:1px solid #e1e8e4;border-radius:22px;padd
 </style>
 <header><div><b class="flex"><svg viewBox="0 0 36 36" stroke="none" style="stroke:none"><rect width="36" height="36" rx="11" fill="#115f46"/><path fill="#bcfa86" d="M21 4L8 20h9l-2 12 13-17h-9Z"/></svg>Strømblik</b><span><svg viewBox="0 0 24 24"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Sjælland <small>DK2</small></span></div></header>
 <main><section id="permission" hidden><b>Må vi tælle dit besøg?</b>
-<p>Vi bruger CountAPI til offentlig besøgsstatistik. Med dit ja gemmer vi dagens dato i browseren for at tælle dig én gang om dagen. CountAPI modtager din IP-adresse ved kontakt. Vi sender ingen bruger-id’er. Dit valg gemmes på enheden og kan ændres nederst på siden.</p>
+<p>Må vi registrere dine sidevisninger og gemme dagens dato i browseren, så du kun tæller som én besøgende pr. dag? Vi gemmer kun dagstal på serveren. Cloudflare behandler IP-adressen for at levere tjenesten og begrænse misbrug. Du kan ændre dit valg nederst på siden.</p>
 <div class="flex"><button id="agree">Ja tak</button><button id="decline">Nej tak</button></div></section><div class="row top"><div><h1>Elpriser på Sjælland</h1><p id="date"></p></div><nav id="days"><button>I dag</button><button>I morgen</button><button><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v6l3 2"/></svg>Historik</button></nav></div>
 <div class="flex" hidden id="history">
 <div class="flex day-picker">
@@ -77,10 +77,10 @@ article,dialog{background:white;border:1px solid #e1e8e4;border-radius:22px;padd
 <div id="visitTable" hidden>
 <table><thead><tr><th>Dato</th><th>Besøgende</th><th>Sidevisninger</th></tr></thead><tbody id="visitRows"></tbody></table>
 <div class="row"><button id="older">Ældre</button><button id="reloadCounts">Opdater</button><button id="newer">Nyere</button></div>
-<p>Tal fra 20. december 2026 i dansk tid. De offentlige tællere kan påvirkes af andre.</p>
+<p>Tal fra 20. december 2026 i dansk tid. Tallene er vejledende. Ældre tal er overført fra CountAPI.</p>
 </div>
-<p>Visning af tal kontakter <a href="https://countapi.mileshilliard.com/">CountAPI</a>, som kan se din IP-adresse.</p>
+<p>Statistikken hentes fra Strømbliks egen tæller hos Cloudflare. Ved opslag kan Cloudflare se din IP-adresse.</p>
 <button id="settings">Vælg statistik</button></section>
 <footer class="row"><span><span id="basis">Spotpris uden moms, afgifter og tariffer</span> · <a href="https://www.elprisenligenu.dk/">Elprisen lige nu.dk</a></span><button id="about">Om priserne</button></footer></main>
-<dialog><h2>Om priserne</h2><p>Priserne gælder Østdanmark (DK2) og vises i dansk tid. Slå tillæg til for at se et skøn for en almindelig husstand (C-kunde). Vælg netselskabet på din elregning.</p><p>Vi lægger elafgift (0,8 øre/kWh), Energinets tariffer (11,5 øre/kWh i 2026 og 10,5 i 2027) og lokal nettarif til spotprisen. Derefter lægger vi 25 % moms på. Abonnement og elleverandørens tillæg er ikke med.</p><p>Nettariffen varierer med sæsonen og er lavest kl. 00–06 og højest kl. 17–21. Satserne er fra april 2026 og januar 2027.</p><p>Grafen viser timepriser. I ugevisningen viser hver søjle dagens gennemsnit. Periodens gennemsnit er beregnet på tværs af alle timer.</p><form method="dialog"><button>Luk</button></form></dialog><script src="app.js?v=392a9a0"></script><script src="visits.js"></script></html>
+<dialog><h2>Om priserne</h2><p>Priserne gælder Østdanmark (DK2) og vises i dansk tid. Slå tillæg til for at se et skøn for en almindelig husstand (C-kunde). Vælg netselskabet på din elregning.</p><p>Vi lægger elafgift (0,8 øre/kWh), Energinets tariffer (11,5 øre/kWh i 2026 og 10,5 i 2027) og lokal nettarif til spotprisen. Derefter lægger vi 25 % moms på. Abonnement og elleverandørens tillæg er ikke med.</p><p>Nettariffen varierer med sæsonen og er lavest kl. 00–06 og højest kl. 17–21. Satserne er fra april 2026 og januar 2027.</p><p>Grafen viser timepriser. I ugevisningen viser hver søjle dagens gennemsnit. Periodens gennemsnit er beregnet på tværs af alle timer.</p><form method="dialog"><button>Luk</button></form></dialog><script src="app.js?v=392a9a0"></script><script src="visits.js?v=own1"></script></html>
 

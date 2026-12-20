@@ -1,0 +1,52 @@
+<!doctype html><html lang="da"><meta charset="utf-8"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; connect-src https://www.elprisenligenu.dk; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Strømblik · Elpriser på Sjælland</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f8f7;color:#132e27;font:16px/1.45 system-ui,sans-serif}header{background:white;border-bottom:1px solid #e4e9e6}main,header div{width:min(1080px,92%);margin:auto}header div,.row,nav,button,header span,.flex{display:flex;align-items:center;gap:9px}header div,.row{justify-content:space-between}header div{height:74px}header b{font-size:24px;letter-spacing:-1px}header span{font-size:15px;font-weight:550}svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}header b svg{width:35px;height:35px}small{background:#edf3ef;padding:3px 8px;border-radius:6px;color:#456359}main{padding:32px 0}h1,h2,p{margin:0}h1{font-size:32px;letter-spacing:-1.3px}h2{font-size:21px;letter-spacing:-.6px}p,footer{color:#536a62;font-size:14px}#date{font-size:16px;margin-top:3px}nav{background:#e8edea;padding:4px;border-radius:13px;gap:2px}button,input{font:inherit;font-weight:550;font-size:15px;color:inherit;cursor:pointer;background:transparent;border:none;border-radius:10px;padding:10px 19px}button:hover{background:#dbebe2}button[aria-pressed=true]{background:white;box-shadow:0 1px 5px #163a2720;color:#116444}
+#hero{margin:22px 0;background:#e4f6ed url(land.svg) right bottom/auto 100% no-repeat;border-radius:22px;padding:32px 36px;min-height:208px}#hero strong{font-size:64px;letter-spacing:-3px;line-height:1.3}#hero b{font-size:20px;margin-left:10px;font-weight:500}#label{font-weight:600}i{display:inline-block;background:#118554;border-radius:50%;width:10px;height:10px;box-shadow:0 0 0 5px #1285541a;margin:0 5px}#period{font-size:15px;color:#345a4b}
+article,dialog{background:white;border:1px solid #e1e8e4;border-radius:22px;padding:26px 32px}article nav button{padding:7px 12px;font-size:14px}#plot{height:228px;position:relative;margin:40px 0 52px 44px}.line{position:absolute;width:100%;border-top:1px dashed #dce5df}.line span,.tick{position:absolute;color:#526960;font-size:13px}.line span{right:101%;transform:translateY(-55%)}.cols{display:flex;height:100%;position:relative}.col{flex:1;position:relative;padding:0;min-width:0}.col:hover,.col:focus{background:#edf5f099}.bar{position:absolute;left:13%;width:74%;background:#79d6a5;border-radius:6px 6px 1px 1px}.current{background:#085a43}.tick{top:calc(100% + 9px);left:50%;transform:translateX(-50%)}em{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% + 5px);background:#085a43;color:white;font:600 13px system-ui;border-radius:6px;padding:3px 8px}.col:hover .bar,.col:focus .bar{background:#188663}.tip{display:none;position:absolute;bottom:calc(100% + 9px);background:#143c30;color:white;padding:7px 11px;border-radius:9px;white-space:nowrap;z-index:2;left:50%;transform:translateX(-50%);font-size:14px}.col:hover .tip,.col:focus .tip{display:block}.col:first-child .tip,.col:nth-child(2) .tip,.col:nth-child(3) .tip{left:-22px;transform:none}.col:nth-last-child(-n+3) .tip{left:auto;right:-12px;transform:none}
+#stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #e6ebe8;padding-top:21px;text-align:center}#stats div+div{border-left:1px solid #e6ebe8}#stats b{font-size:23px}#stats span{font-size:14px}footer{margin:19px 0}footer button,a{color:#176247;padding:0;font-size:14px}dialog{width:min(460px,94%);color:inherit}dialog::backdrop{background:#112e2780}dialog p{margin:15px 0;font-size:16px}input{background:white;border:1px solid #cedbd4}#history{margin-top:18px;flex-wrap:wrap}table{width:100%;border-collapse:collapse;margin:15px 0}td,th{text-align:left;padding:9px;border-bottom:1px solid #e8edea}td:last-child,th:last-child{text-align:right}#notice{padding:45px 0;text-align:center}#notice button{margin:12px auto;background:#e4f6ed}[hidden]{display:none!important}
+@media(max-width:950px){#hero{background-size:auto 78%;background-image:linear-gradient(#e4f6ed 22%,transparent 42%),url(land.svg);background-size:100% 100%,auto 78%}}
+@media(max-width:760px){.top{align-items:start;flex-direction:column;gap:16px}.top nav{width:100%}.top button{flex:1;justify-content:center;white-space:nowrap;padding:9px 5px}main{padding:20px 0}header div{height:62px}header b{font-size:20px}header span{font-size:14px;gap:5px}h1{font-size:26px}#hero{padding:20px;margin:15px 0;background-size:auto 132px;background-position:right -34px bottom;min-height:218px;background-image:linear-gradient(#e4f6ed 39%,transparent 69%),url(land.svg);background-size:100% 100%,auto 132px;background-position:center,right -34px bottom}#hero strong{font-size:46px}#hero b{font-size:16px}article{padding:17px 13px}h2{font-size:18px}article nav button{padding:7px}article nav span{display:none}#plot{margin-left:34px;height:183px}.tick,.line span{font-size:12px}.col:nth-child(even) .tick{display:none}.week .col .tick{display:block}#stats b{font-size:18px}#stats p,#stats span{font-size:12px}#stats span{display:block}footer.row{align-items:start;flex-direction:column}.tip{white-space:normal;width:114px}.col:nth-child(-n+5) .tip{left:-20px;transform:none}.col:nth-last-child(-n+5) .tip{left:auto;right:-10px;transform:none}}
+
+.pricing{margin:18px 0 -7px;flex-wrap:wrap;gap:8px}
+#fees{padding:9px 0;background:none;display:flex;align-items:center;text-align:left;gap:12px}
+#fees span{flex:none;width:44px;background:#81928b;padding:3px;border-radius:20px}
+#fees span:after{content:'';display:block;width:20px;height:20px;background:white;border-radius:50%;transition:transform .18s}
+#fees[aria-checked=true] span{background:#087250}
+#fees[aria-checked=true] span:after{transform:translateX(18px)}
+#company{font-size:14px}#company button{font-size:14px;padding:6px 12px}
+#warning{margin-top:14px;color:#7a4918}
+.day-picker{gap:6px;max-width:100%}
+.day-picker button{width:44px;height:44px;justify-content:center;padding:0;background:white;color:#116444;border:1px solid #cedbd4}
+.day-picker button:hover:enabled{background:#dbebe2}
+.day-picker button:disabled{opacity:.42;cursor:default}
+#pick{height:44px;min-width:0;padding:0 12px}
+@media(max-width:480px){.day-picker{width:100%}#pick{flex:1}}
+#finder{margin:-6px 0 18px;border:1px solid #cce4d8;border-radius:16px;background:#eff9f3;color:#10543e}
+#finder h2{padding:16px 20px 8px;font-size:1rem;font-weight:600;letter-spacing:normal}
+#best{padding:0 20px 17px}
+#best strong{font-size:21px}
+#best .row{flex-wrap:wrap;margin-bottom:5px}
+#best .timer{display:flex;align-items:center;gap:8px;margin:9px 0;font-weight:600}
+#best .timer svg{flex:none}
+</style>
+<header><div><b class="flex"><svg viewBox="0 0 36 36" stroke="none" style="stroke:none"><rect width="36" height="36" rx="11" fill="#115f46"/><path fill="#bcfa86" d="M21 4L8 20h9l-2 12 13-17h-9Z"/></svg>Strømblik</b><span><svg viewBox="0 0 24 24"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Sjælland <small>DK2</small></span></div></header>
+<main><div class="row top"><div><h1>Elpriser på Sjælland</h1><p id="date"></p></div><nav id="days"><button>I dag</button><button>I morgen</button><button><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v6l3 2"/></svg>Historik</button></nav></div>
+<div class="flex" hidden id="history">
+<div class="flex day-picker">
+<button id="prevDay" aria-label="Forrige dag" title="Forrige dag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<input id="pick" type="date" aria-label="Valgt dato">
+<button id="nextDay" aria-label="Næste dag" title="Næste dag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+<nav id="range"><button>Dag</button><button>7 dage</button></nav></div>
+<div class="row pricing"><button id="fees" role="switch" aria-checked="false"><span></span>Med moms, elafgift og tariffer</button><div class="flex" id="company" hidden>Netselskab<nav id="network"><button>Cerius</button><button>Radius</button></nav></div></div>
+<p id="warning" hidden></p><section id="hero"><div id="label"></div><div id="value"></div><div id="period" class="flex"></div></section>
+<section id="finder" aria-labelledby="finder-title">
+<h2 id="finder-title">Billigste elpris de næste 12 timer</h2>
+<div id="best" role="status">Henter priser …</div>
+</section>
+<article><div id="notice" role="status"></div><div id="results" hidden><div class="row"><div><h2 id="heading"></h2><p id="unit">Spotpris i kr./kWh</p></div><nav id="mode"><button aria-label="Graf"><svg viewBox="0 0 24 24"><path d="M5 20V9m7 11V4m7 16v-7" stroke-width="3"/></svg><span>Graf</span></button><button aria-label="Liste"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></svg><span>Liste</span></button></nav></div><div id="view"></div><div id="stats"></div></div></article>
+<footer class="row"><span><span id="basis">Spotpris uden moms, afgifter og tariffer</span> · <a href="https://www.elprisenligenu.dk/">Elprisen lige nu.dk</a></span><button id="about">Om priserne</button></footer></main>
+<dialog><h2>Om priserne</h2><p>Priserne gælder Østdanmark (DK2) og vises i dansk tid. Slå tillæg til for at se et skøn for en almindelig husstand (C-kunde). Vælg netselskabet på din elregning.</p><p>Vi lægger elafgift (0,8 øre/kWh), Energinets tariffer (11,5 øre/kWh i 2026 og 10,5 i 2027) og lokal nettarif til spotprisen. Derefter lægger vi 25 % moms på. Abonnement og elleverandørens tillæg er ikke med.</p><p>Nettariffen varierer med sæsonen og er lavest kl. 00–06 og højest kl. 17–21. Satserne er fra april 2026 og januar 2027.</p><p>Grafen viser timepriser. I ugevisningen viser hver søjle dagens gennemsnit. Periodens gennemsnit er beregnet på tværs af alle timer.</p><form method="dialog"><button>Luk</button></form></dialog><script src="app.js"></script></html>
+
